@@ -277,8 +277,10 @@ def send_push_to_user(
 			sent += 1
 		except WebPushException as exc:
 			failed += 1
-			status_code = getattr(getattr(exc, "response", None), "status_code", None)
-			if status_code in (404, 410):
+			response = getattr(exc, "response", None)
+			status_code = getattr(response, "status_code", None)
+			response_text = getattr(response, "text", "") or ""
+			if status_code in (404, 410) or "VapidPkHashMismatch" in response_text:
 				frappe.db.set_value("Web Push Subscription", sub.name, "is_active", 0)
 			else:
 				frappe.log_error(

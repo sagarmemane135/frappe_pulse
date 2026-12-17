@@ -191,11 +191,22 @@
 
 		await navigator.serviceWorker.ready;
 
+		const expectedKey = urlBase64ToUint8Array(config.vapid_public_key);
 		let sub = await reg.pushManager.getSubscription();
+		if (sub && sub.options && sub.options.applicationServerKey) {
+			const currentKey = new Uint8Array(sub.options.applicationServerKey);
+			const keyMatches =
+				currentKey.length === expectedKey.length &&
+				currentKey.every((byte, idx) => byte === expectedKey[idx]);
+			if (!keyMatches) {
+				await sub.unsubscribe();
+				sub = null;
+			}
+		}
 		if (!sub) {
 			sub = await reg.pushManager.subscribe({
 				userVisibleOnly: true,
-				applicationServerKey: urlBase64ToUint8Array(config.vapid_public_key),
+				applicationServerKey: expectedKey,
 			});
 		}
 
