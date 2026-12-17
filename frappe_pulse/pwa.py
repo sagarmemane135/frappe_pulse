@@ -54,12 +54,17 @@ self.addEventListener("notificationclick", (event) => {
 	const targetUrl = new URL(targetPath, self.location.origin).href;
 
 	event.waitUntil(
-		self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+		self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (clientList) => {
 			for (const client of clientList) {
 				if (client.url.startsWith(self.location.origin) && "focus" in client) {
-					if ("navigate" in client) {
-						client.navigate(targetUrl);
-					}
+					try {
+						client.postMessage({ type: "FRAPPE_PULSE_NAVIGATE", url: targetPath });
+					} catch (e) {}
+					try {
+						if ("navigate" in client) {
+							await client.navigate(targetUrl);
+						}
+					} catch (e) {}
 					return client.focus();
 				}
 			}

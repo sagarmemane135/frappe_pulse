@@ -496,6 +496,19 @@
 	patchFrappeV16UserMenu();
 	patchDeskNotificationRouteBug();
 
+	if ("serviceWorker" in navigator) {
+		navigator.serviceWorker.addEventListener("message", (event) => {
+			const msg = event.data;
+			if (msg && msg.type === "FRAPPE_PULSE_NAVIGATE" && msg.url) {
+				if (window.frappe && msg.url.startsWith("/desk")) {
+					frappe.set_route(msg.url);
+				} else {
+					window.location.href = msg.url;
+				}
+			}
+		});
+	}
+
 	registerServiceWorker().then(async () => {
 		if (
 			window.frappe &&

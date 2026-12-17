@@ -148,7 +148,11 @@ def _build_notification_url(doc) -> str:
 		return doc.link
 	if doc.document_type and doc.document_name:
 		slug = frappe.scrub(doc.document_type).replace("_", "-")
-		return f"/desk/{slug}/{doc.document_name}"
+		url = f"/desk/{slug}/{doc.document_name}"
+		if getattr(doc, "source_doctype", None) and getattr(doc, "source_name", None):
+			anchor = f"{frappe.scrub(doc.source_doctype)}-{doc.source_name}"
+			url = f"{url}#{anchor}"
+		return url
 	return "/desk/notifications"
 
 
