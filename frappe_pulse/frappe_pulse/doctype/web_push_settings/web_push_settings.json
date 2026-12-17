@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:38:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "respect_user_notification_settings",
+  "pwa_section",
+  "app_name",
+  "app_short_name",
+  "theme_color",
+  "column_break_pwa",
+  "icon_192",
+  "icon_512",
+  "vapid_section",
+  "vapid_email",
+  "vapid_public_key",
+  "vapid_private_key"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Web Push Notifications"
+  },
+  {
+   "default": "1",
+   "description": "Skip push delivery when a user has disabled notifications in Notification Settings",
+   "fieldname": "respect_user_notification_settings",
+   "fieldtype": "Check",
+   "label": "Respect User Notification Settings"
+  },
+  {
+   "fieldname": "pwa_section",
+   "fieldtype": "Section Break",
+   "label": "PWA Branding"
+  },
+  {
+   "default": "ERPNext",
+   "fieldname": "app_name",
+   "fieldtype": "Data",
+   "label": "PWA Name"
+  },
+  {
+   "default": "ERP",
+   "fieldname": "app_short_name",
+   "fieldtype": "Data",
+   "label": "PWA Short Name"
+  },
+  {
+   "default": "#171717",
+   "fieldname": "theme_color",
+   "fieldtype": "Color",
+   "label": "Theme Color"
+  },
+  {
+   "fieldname": "column_break_pwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional custom 192x192 PNG icon (falls back to default icon)",
+   "fieldname": "icon_192",
+   "fieldtype": "Attach Image",
+   "label": "App Icon (192x192 PNG)"
+  },
+  {
+   "description": "Optional custom 512x512 PNG icon (falls back to default icon)",
+   "fieldname": "icon_512",
+   "fieldtype": "Attach Image",
+   "label": "App Icon (512x512 PNG)"
+  },
+  {
+   "fieldname": "vapid_section",
+   "fieldtype": "Section Break",
+   "label": "VAPID Keys (Auto-generated)"
+  },
+  {
+   "default": "mailto:admin@example.com",
+   "description": "Contact URI required by Web Push services (must start with mailto: or https://). Update to your production ops email before going live.",
+   "fieldname": "vapid_email",
+   "fieldtype": "Data",
+   "label": "VAPID Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vapid_public_key",
+   "fieldtype": "Small Text",
+   "label": "VAPID Public Key",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vapid_private_key",
+   "fieldtype": "Password",
+   "label": "VAPID Private Key",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-17 14:38:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Pulse",
+ "name": "Web Push Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
