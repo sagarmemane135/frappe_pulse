@@ -270,6 +270,7 @@ def send_push_to_user(
 				vapid_private_key=config["private_key"],
 				vapid_claims={"sub": config["vapid_email"]},
 				ttl=86400,
+				timeout=5,
 			)
 			frappe.db.set_value(
 				"Web Push Subscription",
