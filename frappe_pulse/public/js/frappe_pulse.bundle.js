@@ -217,10 +217,16 @@
 		});
 
 		updateProfileRowStatus(true);
+		if (!silent && window.innerWidth >= 768) {
+			frappe.show_alert({
+				message: __("Push notifications enabled on this browser."),
+				indicator: "green",
+			});
+		}
 		return true;
 	}
 
-	async function disablePushNotifications() {
+	async function disablePushNotifications({ silent = false } = {}) {
 		const reg = swRegistration || (await navigator.serviceWorker.getRegistration("/"));
 		if (!reg) return false;
 		const sub = await reg.pushManager.getSubscription();
@@ -233,6 +239,12 @@
 			await sub.unsubscribe();
 		}
 		updateProfileRowStatus(false);
+		if (!silent && window.innerWidth >= 768) {
+			frappe.show_alert({
+				message: __("Push notifications disabled on this browser."),
+				indicator: "orange",
+			});
+		}
 		return true;
 	}
 
